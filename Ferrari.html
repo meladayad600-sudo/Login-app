@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Ferrari Dream - Miled Dev</title>
+    <style>
+        /* 1. الأساسيات وتصفير المسافات */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* 2. الحاوية الكبيرة (الخلفية - Ferrari Style) */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* لو معندكش صورة حالياً، دي خلفية احتياطية شيك */
+            background: linear-gradient(45deg, #000, #333); 
+            overflow: hidden;
+        }
+
+        /* صورة الخلفية (الـ Vision Board) */
+        .bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* عشان الصورة تملى الشاشة وتكون واضحة */
+            z-index: -2; /* تحت كل حاجة */
+            opacity: 0.8; /* تقليل الإضاءة عشان الكارت يبان */
+        }
+
+        /* تأثير الـ Overlay (التعتيم السحري) */
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* تعتيم عشان الصورة متشتتش */
+            z-index: -1; /* فوق الصورة وتحت الكارت */
+        }
+
+        /* 3. الصندوق الزجاجي (The Glass Box - Ferrari Edit) */
+        .login-card {
+            background: rgba(255, 255, 255, 0.05); /* شفافية خفيفة جداً */
+            backdrop-filter: blur(15px); /* تأثير التغبيش السحري */
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1); /* برواز ناعم */
+            border-radius: 20px;
+            padding: 40px;
+            width: 350px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+            text-align: center;
+            /* هالة حمراء خفيفة (Ferrari Glow) */
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.2); 
+        }
+
+        /* 4. العناوين */
+        .login-card h2 {
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            /* تمييز حرف F بلون فيراري الأحمر */
+            color: #e31e24; /* أحمر فيراري */
+        }
+        .login-card h2::first-letter {
+            color: #fff;
+        }
+
+        /* 5. حقول الإدخال (Inputs) */
+        .input-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px 0;
+            font-size: 16px;
+            color: #fff;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            outline: none;
+            transition: 0.3s;
+        }
+
+        /* تأثير عند الضغط على الحقل */
+        .input-group input:focus {
+            border-bottom: 2px solid #e31e24; /* لون أحمر فيراري */
+        }
+
+        .input-group label {
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 10px 0;
+            color: rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        /* تحريك الليبل لما نكتب */
+        .input-group input:focus ~ label,
+        .input-group input:valid ~ label {
+            top: -20px;
+            font-size: 12px;
+            color: #e31e24;
+        }
+
+        /* 6. الزرار (The Action Button - Ferrari Power) */
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #e31e24, #b31418);
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(227, 30, 36, 0.2);
+            text-transform: uppercase;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(227, 30, 36, 0.4);
+            letter-spacing: 1px;
+        }
+
+        /* 7. تريكة الـ "Glow" الخلفية */
+        .glow {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 0, 0, 0.4);
+            filter: blur(50px);
+            border-radius: 50%;
+            z-index: -1;
+            top: 20%;
+            left: 30%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <img src="Ferrari-Omologata-one-off-1.jpg" alt="Ferrari Dream" class="bg-image">
+
+    <div class="bg-overlay"></div>
+
+    <div class="glow"></div>
+
+    <div class="login-card">
+        <h2>Ferrari</h2>
+        <form>
+            <div class="input-group">
+                <input type="text" required>
+                <label>Username (Miled Dev)</label>
+            </div>
+            <div class="input-group">
+                <input type="password" required>
+                <label>Password</label>
+            </div>
+            <button type="submit" class="login-btn">Start Engine</button>
+        </form>
+    </div>
+
+</body>
+</html>
